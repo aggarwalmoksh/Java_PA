@@ -1,20 +1,16 @@
-// Last updated: 11/27/2026, 6:03:56 PM
+// Last updated: 11/27/2026, 6:09:34 PM
 1class Solution {
 2    public int fib(int n) {
-3        int[] dp = new int[n+1];
-4        Arrays.fill(dp, -1);
-5        return solve(n, dp);
-6    }
-7
-8    public int solve(int n, int[] dp) {
-9        if (n <= 1) {
-10            return n;
-11        }
-12        if (dp[n] != -1)  {
-13            return dp[n];
-14        }
-15
-16        dp[n] = solve(n-1, dp) + solve(n-2, dp);
-17        return dp[n];
-18    }
-19}
+3        if (n<=1) {
+4            return n;
+5        }
+6        int[] dp = new int[n+1];
+7        dp[0] = 0;
+8        dp[1] = 1;
+9
+10        for (int i = 2; i <= n ; i++) {
+11            dp[i] = dp[i-1] + dp[i-2];
+12        }
+13        return dp[n];
+14    }
+15}
