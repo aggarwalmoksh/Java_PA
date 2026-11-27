@@ -1,22 +1,13 @@
-// Last updated: 8/7/2026, 5:25:54 PM
+// Last updated: 11/27/2026, 6:23:24 PM
 1class Solution {
 2    public int climbStairs(int n) {
-3        if (n == 1) {
-4            return 1;
-5        }
-6        if (n == 2) {
-7            return 2;
-8        }
-9
-10        int first_number = 1;
-11        int second_number = 2;
-12
-13        for (int i = 3; i <= n; i++) {
-14            int curr = first_number + second_number;
-15            first_number = second_number;
-16            second_number = curr;
-17        } 
-18
-19        return second_number;
-20    }
-21}
+3        int[] dp = new int[n+1];
+4        dp[0] = 1;
+5        dp[1] = 1;
+6
+7        for (int i = 2; i <= n; i++){
+8            dp[i] = dp[i-1] + dp[i-2];
+9        }
+10        return dp[n];
+11     }
+12}
