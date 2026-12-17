@@ -1,4 +1,4 @@
-// Last updated: 10/30/2026, 12:31:40 AM
+// Last updated: 12/18/2026, 12:57:53 AM
 1/**
 2 * Definition for a binary tree node.
 3 * public class TreeNode {
@@ -16,12 +16,17 @@
 15 */
 16class Solution {
 17    public boolean isSymmetric(TreeNode root) {
-18        return isSymm(root.left, root.right);
-19    }
-20
-21    public boolean isSymm(TreeNode left, TreeNode right) {
-22        if (left == null && right == null) return true;
-23        if (left == null || right == null || left.val != right.val) return false;
-24        return isSymm(left.left, right.right) && isSymm(left.right, right.left);
-25    }
-26}
+18        if (root == null) return false;
+19
+20        return isMirror(root.left, root.right);
+21    }
+22
+23    public boolean isMirror(TreeNode a, TreeNode b) {
+24        if (a == null && b == null) return true;
+25        if (a == null || b == null) return false;
+26
+27        if (a.val != b.val) return false;
+28
+29        return isMirror(a.left, b.right) && isMirror(a.right, b.left);
+30    }
+31}
